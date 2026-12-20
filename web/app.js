@@ -390,7 +390,11 @@ function renderHealthResults(data) {
       number: { suffix: "%", font: { size: isNarrow ? 26 : 32, color: "#173D2B" } },
       title: { text: `Crop Vitality Index (${st})`, font: { size: isNarrow ? 13 : 15, color: "#202722" } },
       gauge: {
-        axis: { range: [0, 100] },
+        axis: {
+          range: [0, 100],
+          tickvals: [0, 25, 50, 75, 100],
+          tickfont: { size: isNarrow ? 10 : 12 }
+        },
         bar: { color: gColor },
         bgcolor: "#F0F2ED",
         steps: [
@@ -400,14 +404,24 @@ function renderHealthResults(data) {
         ]
       }
     }], {
-      margin: { l: isNarrow ? 16 : 20, r: isNarrow ? 16 : 20, t: isNarrow ? 44 : 50, b: 10 },
+      margin: { l: isNarrow ? 34 : 26, r: isNarrow ? 34 : 26, t: isNarrow ? 46 : 50, b: 14 },
       paper_bgcolor: "rgba(0,0,0,0)"
     }, { responsive: true, displayModeBar: false });
 
     const radar = data.radar_comparison || {};
-    const labels = Object.keys(radar);
-    const pcts = labels.map(k => Math.min(160, radar[k].percent_of_healthy));
-    const base = labels.map(() => 100);
+    const rawLabels = Object.keys(radar);
+    const shortMap = {
+      "Soil Moisture (%)": "Moisture",
+      "Nitrogen (mg/kg)": "Nitrogen",
+      "Phosphorus (mg/kg)": "Phosphorus",
+      "Potassium (mg/kg)": "Potassium",
+      "Chlorophyll (mg/m2)": "Chlorophyll",
+      "Chlorophyll (mg/m²)": "Chlorophyll",
+      "Soil pH": "Soil pH"
+    };
+    const labels = isNarrow ? rawLabels.map(k => shortMap[k] || k.replace(/\s*\([^)]*\)/, "")) : rawLabels;
+    const pcts = rawLabels.map(k => Math.min(160, radar[k].percent_of_healthy));
+    const base = rawLabels.map(() => 100);
 
     Plotly.newPlot("health-radar-plot", [
       {
@@ -431,11 +445,17 @@ function renderHealthResults(data) {
     ], {
       title: { text: "Field Balance vs. Healthy Target", font: { size: isNarrow ? 13 : 15, color: "#173D2B" } },
       polar: {
-        radialaxis: { visible: true, range: [0, 160], ticksuffix: "%", tickfont: { size: isNarrow ? 9 : 11 } },
+        radialaxis: {
+          visible: true,
+          range: [0, 160],
+          dtick: isNarrow ? 50 : 40,
+          ticksuffix: "%",
+          tickfont: { size: isNarrow ? 9 : 11 }
+        },
         angularaxis: { tickfont: { size: isNarrow ? 10 : 11 } }
       },
-      legend: { orientation: "h", y: isNarrow ? -0.26 : -0.2, font: { size: isNarrow ? 10 : 11 } },
-      margin: { l: isNarrow ? 34 : 45, r: isNarrow ? 34 : 45, t: isNarrow ? 42 : 50, b: isNarrow ? 50 : 45 },
+      legend: { orientation: "h", y: isNarrow ? -0.22 : -0.2, font: { size: isNarrow ? 10 : 11 } },
+      margin: { l: isNarrow ? 56 : 50, r: isNarrow ? 56 : 50, t: isNarrow ? 44 : 50, b: isNarrow ? 52 : 45 },
       paper_bgcolor: "rgba(0,0,0,0)"
     }, { responsive: true, displayModeBar: false });
   }

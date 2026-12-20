@@ -875,7 +875,8 @@ body {
   .field-item label { font-size: 0.75rem; }
   .field-item input { font-size: 16px; min-height: 38px; padding: 0.4rem 0.5rem; }
 
-  .chart-box { height: 255px; }
+  .chart-card { padding: 0.95rem 0.6rem; }
+  .chart-box { height: 270px; }
 
   .filter-btns { width: 100%; }
   .filter-btn { flex: 1; justify-content: center; }

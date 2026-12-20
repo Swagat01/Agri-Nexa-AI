@@ -232,6 +232,7 @@ def test_frontend_theme_charts_and_offline_client():
     assert 'id="dashboard-menu-btn"' in web_html
     assert 'id="dashboard-drawer"' in web_html
     assert "hamburger-lines" in web_html
+    assert web_html.count('step="any"') == 11
     assert "position: sticky" not in web_css
     assert "@media (max-width: 640px)" in web_css
 

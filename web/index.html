@@ -286,21 +286,21 @@
         <form id="health-form" onsubmit="submitCropHealth(event)">
           <h4 style="color: var(--forest); margin-bottom: 0.65rem;">🌱 Soil Moisture, pH &amp; Nutrients</h4>
           <div class="field-grid">
-            <div class="field-item"><label>Soil Moisture (%)</label><input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="f-soil_moisture" required /></div>
-            <div class="field-item"><label>Nitrogen N (mg/kg)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="300" id="f-nitrogen_level" required /></div>
-            <div class="field-item"><label>Phosphorus P (mg/kg)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="300" id="f-phosphorus_level" required /></div>
-            <div class="field-item"><label>Potassium K (mg/kg)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="300" id="f-potassium_level" required /></div>
-            <div class="field-item"><label>Soil pH (0–14)</label><input type="number" inputmode="decimal" step="0.1" min="0" max="14" id="f-soil_ph" required /></div>
+            <div class="field-item"><label>Soil Moisture (%)</label><input type="number" inputmode="decimal" step="any" min="0" max="100" id="f-soil_moisture" required /></div>
+            <div class="field-item"><label>Nitrogen N (mg/kg)</label><input type="number" inputmode="decimal" step="any" min="0" max="300" id="f-nitrogen_level" required /></div>
+            <div class="field-item"><label>Phosphorus P (mg/kg)</label><input type="number" inputmode="decimal" step="any" min="0" max="300" id="f-phosphorus_level" required /></div>
+            <div class="field-item"><label>Potassium K (mg/kg)</label><input type="number" inputmode="decimal" step="any" min="0" max="300" id="f-potassium_level" required /></div>
+            <div class="field-item"><label>Soil pH (0–14)</label><input type="number" inputmode="decimal" step="any" min="0" max="14" id="f-soil_ph" required /></div>
           </div>
 
           <h4 style="color: var(--forest); margin-bottom: 0.65rem;">☀️ Environment &amp; Leaf Vitality Indicators</h4>
           <div class="field-grid">
-            <div class="field-item"><label>Ambient Temp (°C)</label><input type="number" inputmode="decimal" step="0.5" min="-10" max="60" id="f-ambient_temperature" required /></div>
-            <div class="field-item"><label>Soil Temp (°C)</label><input type="number" inputmode="decimal" step="0.5" min="-10" max="55" id="f-soil_temperature" required /></div>
-            <div class="field-item"><label>Air Humidity (%)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="100" id="f-humidity" required /></div>
-            <div class="field-item"><label>Light Intensity (Lux)</label><input type="number" inputmode="decimal" step="10" min="0" max="2000" id="f-light_intensity" required /></div>
-            <div class="field-item"><label>Chlorophyll (mg/m²)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="100" id="f-chlorophyll_content" required /></div>
-            <div class="field-item"><label>Foliar Stress Signal (mV)</label><input type="number" inputmode="decimal" step="0.05" min="0" max="10" id="f-electrochemical_signal" required /></div>
+            <div class="field-item"><label>Ambient Temp (°C)</label><input type="number" inputmode="decimal" step="any" min="-10" max="60" id="f-ambient_temperature" required /></div>
+            <div class="field-item"><label>Soil Temp (°C)</label><input type="number" inputmode="decimal" step="any" min="-10" max="55" id="f-soil_temperature" required /></div>
+            <div class="field-item"><label>Air Humidity (%)</label><input type="number" inputmode="decimal" step="any" min="0" max="100" id="f-humidity" required /></div>
+            <div class="field-item"><label>Light Intensity (Lux)</label><input type="number" inputmode="decimal" step="any" min="0" max="2000" id="f-light_intensity" required /></div>
+            <div class="field-item"><label>Chlorophyll (mg/m²)</label><input type="number" inputmode="decimal" step="any" min="0" max="100" id="f-chlorophyll_content" required /></div>
+            <div class="field-item"><label>Foliar Stress Signal (mV)</label><input type="number" inputmode="decimal" step="any" min="0" max="10" id="f-electrochemical_signal" required /></div>
           </div>
 
           <button type="submit" class="btn btn-primary" style="width: 100%;">🌿 Assess Crop Health Now</button>
