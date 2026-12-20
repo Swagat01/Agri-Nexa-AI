@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agri Nexa AI — Plant Disease Detection &amp; Crop Health</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Floating Glass Navigation -->
+    <div class="navbar-wrap">
+      <nav class="navbar">
+        <button class="brand" onclick="navigateTo('home')">
+          <span>🌱</span>
+          <span>Agri Nexa <span class="ai-accent">AI</span></span>
+        </button>
+
+        <div class="nav-links">
+          <button class="nav-btn active" data-tab="home" onclick="navigateTo('home')">Overview</button>
+          <button class="nav-btn" data-tab="disease" onclick="navigateTo('disease')">🍃 Leaf Disease AI</button>
+          <button class="nav-btn" data-tab="health" onclick="navigateTo('health')">🌿 Crop Health AI</button>
+          <button class="nav-btn" data-tab="guide" onclick="navigateTo('guide')">📚 Crop Care Guide</button>
+        </div>
+
+        <div class="nav-right">
+          <div id="status-pill" class="status-pill">
+            <span class="status-dot"></span>
+            <span id="status-text">AI Ready</span>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ======================= VIEW 1: OVERVIEW ======================= -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-badge">✨ Smart Plant Pathology &amp; Field Health</div>
+        <h1>Detect Leaf Diseases.<br />Protect Crop Health.</h1>
+        <p>
+          Instant visual plant disease diagnosis with highlighted lesion focus maps, paired with
+          soil moisture, nutrient, and chlorophyll health assessment—crafted for clarity in the field.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-light" onclick="navigateTo('disease')">🍃 Scan Leaf Photo</button>
+          <button class="btn btn-outline" onclick="navigateTo('health')">🌿 Assess Crop Health</button>
+          <button class="btn btn-outline" onclick="navigateTo('guide')">📚 Explore Care Guide</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-tag">Two Core Capabilities</div>
+        <h2 class="section-title">Everything Needed for Preventive Crop Care</h2>
+        <p class="section-sub">
+          Identify infections early from a single leaf photograph and monitor root-zone crop vitality before visible stress hits yield.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 2.5rem;">
+        <div class="card hoverable">
+          <div class="card-icon">🍃</div>
+          <h3>Plant Disease Detection</h3>
+          <p style="margin-bottom: 1.25rem;">
+            Upload a close-up leaf photo to screen across 16 healthy and diseased crop conditions
+            (Apple, Corn, Grape, Bell Pepper, Potato, and Tomato) with visual attention heatmaps highlighting symptomatic spots.
+          </p>
+          <button class="btn btn-primary" onclick="navigateTo('disease')">Open Leaf Scanner &rarr;</button>
+        </div>
+
+        <div class="card hoverable">
+          <div class="card-icon">🌿</div>
+          <h3>Crop Health &amp; Stress Assessment</h3>
+          <p style="margin-bottom: 1.25rem;">
+            Analyze soil moisture, nitrogen, phosphorus, potassium, pH, light, and chlorophyll readings
+            to classify plot status (<em>Healthy</em>, <em>Moderate Stress</em>, or <em>High Stress</em>) with priority remediation actions.
+          </p>
+          <button class="btn btn-primary" onclick="navigateTo('health')">Open Crop Health Studio &rarr;</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-tag">Simple 3-Step Workflow</div>
+        <h2 class="section-title">From Leaf Capture to Actionable Care</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size: 1.75rem; font-weight: 800; color: var(--sage); margin-bottom: 0.4rem;">01</div>
+          <h3>Upload or Select Sample</h3>
+          <p>Drop a leaf photograph or load soil &amp; crop readings using instant realistic field presets.</p>
+        </div>
+        <div class="card">
+          <div style="font-size: 1.75rem; font-weight: 800; color: var(--sage); margin-bottom: 0.4rem;">02</div>
+          <h3>Inspect AI Focus &amp; Risk</h3>
+          <p>View predicted crop conditions, lesion attention heatmaps, vitality scores, and stress drivers.</p>
+        </div>
+        <div class="card">
+          <div style="font-size: 1.75rem; font-weight: 800; color: var(--sage); margin-bottom: 0.4rem;">03</div>
+          <h3>Save or Print Care Report</h3>
+          <p>Follow tailored cultural prevention steps and print a clean diagnostic summary for field scouting.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= VIEW 2: PLANT DISEASE DETECTION ======================= -->
+    <section id="view-disease" class="view">
+      <div class="section-head">
+        <div class="section-tag">Visual Plant Pathology</div>
+        <h2 class="section-title">Leaf Disease Detection</h2>
+        <p class="section-sub">
+          Upload a clear leaf photo (JPG, PNG, or WEBP) to detect healthy foliage or foliar infections across 16 crop classes.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="font-weight: 700; color: var(--forest); font-size: 0.92rem;">⚡ Try an Instant Sample Leaf</div>
+        <div class="sample-strip">
+          <button class="sample-chip" onclick="loadSampleLeaf('samples/apple_scab.jpg', 'Apple_Scab.jpg')">🍎 Apple Scab</button>
+          <button class="sample-chip" onclick="loadSampleLeaf('samples/apple_healthy.jpg', 'Apple_Healthy.jpg')">🍏 Healthy Apple</button>
+          <button class="sample-chip" onclick="loadSampleLeaf('samples/corn_rust.jpg', 'Corn_Rust.jpg')">🌽 Corn Rust</button>
+          <button class="sample-chip" onclick="loadSampleLeaf('samples/potato_blight.jpg', 'Potato_Late_Blight.jpg')">🥔 Potato Late Blight</button>
+          <button class="sample-chip" onclick="loadSampleLeaf('samples/tomato_healthy.jpg', 'Tomato_Healthy.jpg')">🍅 Healthy Tomato</button>
+        </div>
+
+        <div id="dropzone" class="dropzone" onclick="document.getElementById('leaf-file-input').click()">
+          <div style="font-size: 2.2rem; margin-bottom: 0.4rem;">📷</div>
+          <div style="font-weight: 700; color: var(--forest); font-size: 1.05rem;">Drop a leaf photograph here or click to browse</div>
+          <div style="color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem;">Supports JPG, JPEG, PNG, and WEBP (max 10 MB)</div>
+          <input type="file" id="leaf-file-input" accept="image/jpeg,image/png,image/webp" hidden />
+        </div>
+
+        <div id="preview-bar" style="display: none; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 0.75rem;">
+          <div style="display: flex; align-items: center; gap: 0.9rem;">
+            <img id="thumb-preview" src="" alt="Selected leaf" style="width: 72px; height: 72px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border);" />
+            <div>
+              <div id="selected-filename" style="font-weight: 700; color: var(--forest);">leaf.jpg</div>
+              <label style="font-size: 0.85rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.2rem; cursor: pointer;">
+                <input type="checkbox" id="gradcam-toggle" checked />
+                Show Visual Lesion Focus Heatmap
+              </label>
+            </div>
+          </div>
+          <button id="analyze-leaf-btn" class="btn btn-primary" onclick="analyzeLeaf()">🔬 Analyze Leaf Health</button>
+        </div>
+
+        <div id="disease-loader" class="scan-loader">
+          <div class="spinner"></div>
+          <span id="disease-loader-text">Analyzing leaf patterns &amp; generating lesion focus map...</span>
+        </div>
+        <div id="disease-error" class="alert-error" style="display: none;"></div>
+      </div>
+
+      <!-- Disease Output Area -->
+      <div id="disease-results" style="display: none;">
+        <div id="disease-banner" class="result-banner">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
+            <span class="section-tag" style="margin: 0;">Diagnostic Summary</span>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <span id="disease-badge" class="badge badge-healthy">HEALTHY</span>
+              <button class="btn btn-soft no-print" onclick="window.print()">🖨️ Print / Save Report</button>
+            </div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 1.35rem; flex-wrap: wrap; margin-top: 0.65rem;">
+            <div id="disease-title" style="font-size: 2rem; font-weight: 800; color: var(--forest);">Tomato: Healthy</div>
+            <div id="disease-conf" style="font-size: 1.2rem; font-weight: 700; color: var(--sage);">98.5% Confidence</div>
+          </div>
+          <div id="disease-pathogen" style="font-size: 0.94rem; color: var(--muted); margin-top: 0.35rem;"></div>
+          <div id="disease-low-conf" class="alert-warn" style="display: none;"></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.35rem;">
+          <div class="image-box">
+            <h4 style="margin-bottom: 0.65rem; color: var(--forest);">Original Leaf Image</h4>
+            <img id="res-orig-img" src="" alt="Original leaf" />
+          </div>
+          <div class="image-box">
+            <h4 style="margin-bottom: 0.65rem; color: var(--forest);">AI Visual Focus Map</h4>
+            <img id="res-gradcam-img" src="" alt="Lesion attention map" />
+            <p id="gradcam-caption" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem;">
+              Warm red/yellow highlights show foliar areas that contributed most to this finding.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom: 0.75rem;">Top Predicted Conditions</h3>
+            <div id="disease-prob-bars"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom: 0.75rem;">Symptoms &amp; Field Care</h3>
+            <div style="margin-bottom: 0.9rem;">
+              <div style="font-weight: 700; font-size: 0.88rem; color: var(--forest); margin-bottom: 0.25rem;">Observed Symptoms</div>
+              <p id="res-symptoms" style="font-size: 0.92rem; color: var(--muted);"></p>
+            </div>
+            <div>
+              <div style="font-weight: 700; font-size: 0.88rem; color: var(--forest); margin-bottom: 0.25rem;">Recommended Preventive Care</div>
+              <p id="res-prevention" style="font-size: 0.92rem; color: var(--muted);"></p>
+            </div>
+          </div>
+        </div>
+        <p id="disease-disclaimer" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.9rem;"></p>
+      </div>
+
+      <!-- Local Browser Scan History -->
+      <div id="scan-history-wrap" class="card no-print" style="display: none; margin-top: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 1.05rem;">🕒 Recent Scans in This Browser</h3>
+          <button class="btn btn-soft" onclick="clearScanHistory()">Clear</button>
+        </div>
+        <div id="scan-history-list" class="history-strip"></div>
+      </div>
+    </section>
+
+    <!-- ======================= VIEW 3: CROP HEALTH ASSESSMENT ======================= -->
+    <section id="view-health" class="view">
+      <div class="section-head">
+        <div class="section-tag">Soil &amp; Field Vitality</div>
+        <h2 class="section-title">Crop Health Assessment</h2>
+        <p class="section-sub">
+          Evaluate root-zone moisture, nutrients, pH, light, and chlorophyll indicators to identify plant stress early.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="font-weight: 700; color: var(--forest); font-size: 0.92rem;">⚡ Load Sample Field Conditions</div>
+        <div class="sample-strip" style="margin-bottom: 1.25rem;">
+          <button class="sample-chip" onclick="applyHealthPreset('Healthy')">🌿 Healthy Field Plot</button>
+          <button class="sample-chip" onclick="applyHealthPreset('Moderate Stress')">⚠️ Moderate Drought / Nutrient Dip</button>
+          <button class="sample-chip" onclick="applyHealthPreset('High Stress')">🚨 High Stress Alert</button>
+        </div>
+
+        <form id="health-form" onsubmit="submitCropHealth(event)">
+          <h4 style="color: var(--forest); margin-bottom: 0.65rem;">🌱 Soil Moisture, pH &amp; Nutrients</h4>
+          <div class="field-grid">
+            <div class="field-item"><label>Soil Moisture (%)</label><input type="number" step="0.1" min="0" max="100" id="f-soil_moisture" required /></div>
+            <div class="field-item"><label>Nitrogen N (mg/kg)</label><input type="number" step="0.5" min="0" max="300" id="f-nitrogen_level" required /></div>
+            <div class="field-item"><label>Phosphorus P (mg/kg)</label><input type="number" step="0.5" min="0" max="300" id="f-phosphorus_level" required /></div>
+            <div class="field-item"><label>Potassium K (mg/kg)</label><input type="number" step="0.5" min="0" max="300" id="f-potassium_level" required /></div>
+            <div class="field-item"><label>Soil pH (0–14)</label><input type="number" step="0.1" min="0" max="14" id="f-soil_ph" required /></div>
+          </div>
+
+          <h4 style="color: var(--forest); margin-bottom: 0.65rem;">☀️ Environment &amp; Leaf Vitality Indicators</h4>
+          <div class="field-grid">
+            <div class="field-item"><label>Ambient Temp (°C)</label><input type="number" step="0.5" min="-10" max="60" id="f-ambient_temperature" required /></div>
+            <div class="field-item"><label>Soil Temp (°C)</label><input type="number" step="0.5" min="-10" max="55" id="f-soil_temperature" required /></div>
+            <div class="field-item"><label>Air Humidity (%)</label><input type="number" step="0.5" min="0" max="100" id="f-humidity" required /></div>
+            <div class="field-item"><label>Light Intensity (Lux)</label><input type="number" step="10" min="0" max="2000" id="f-light_intensity" required /></div>
+            <div class="field-item"><label>Chlorophyll (mg/m²)</label><input type="number" step="0.5" min="0" max="100" id="f-chlorophyll_content" required /></div>
+            <div class="field-item"><label>Foliar Stress Signal (mV)</label><input type="number" step="0.05" min="0" max="10" id="f-electrochemical_signal" required /></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">🌿 Assess Crop Health Now</button>
+        </form>
+
+        <div id="health-loader" class="scan-loader">
+          <div class="spinner"></div>
+          <span id="health-loader-text">Evaluating soil and physiological crop health indicators...</span>
+        </div>
+        <div id="health-error" class="alert-error" style="display: none;"></div>
+      </div>
+
+      <!-- Health Results Area -->
+      <div id="health-results" style="display: none;">
+        <div id="health-banner" class="result-banner">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
+            <span class="section-tag" style="margin: 0;">Crop Health Evaluation</span>
+            <button class="btn btn-soft no-print" onclick="window.print()">🖨️ Print / Save Report</button>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 1.35rem; flex-wrap: wrap; margin-top: 0.6rem;">
+            <div id="health-status-val" style="font-size: 2rem; font-weight: 800; color: var(--forest);">Healthy</div>
+            <div id="health-conf-val" style="font-size: 1.15rem; font-weight: 700; color: var(--sage);">Vitality Score: 99/100</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.35rem;">
+          <div class="card"><div id="vitality-gauge-plot" style="height: 290px;"></div></div>
+          <div class="card"><div id="health-radar-plot" style="height: 290px;"></div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom: 0.75rem;">🔎 Identified Stress Factors</h3>
+            <ul id="stress-factors-list" style="padding-left: 1.2rem; color: var(--muted); line-height: 1.75;"></ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom: 0.75rem;">🛠️ Recommended Field Actions</h3>
+            <ul id="care-actions-list" style="padding-left: 1.2rem; color: var(--healthy); font-weight: 500; line-height: 1.75;"></ul>
+          </div>
+        </div>
+        <p id="health-disclaimer" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.9rem;"></p>
+      </div>
+    </section>
+
+    <!-- ======================= VIEW 4: CROP CARE GUIDE ======================= -->
+    <section id="view-guide" class="view">
+      <div class="section-head">
+        <div class="section-tag">Agronomy Knowledge Base</div>
+        <h2 class="section-title">Supported Crops &amp; Preventive Care Guide</h2>
+        <p class="section-sub">
+          Browse symptoms, causal organisms, and preventive farming practices across all 16 supported foliar conditions.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <input id="guide-search" class="search-input" type="text" placeholder="Search crop or condition (e.g. Apple, Blight, Rust, Healthy)..." oninput="renderCareGuide()" />
+        <button class="btn btn-soft" onclick="setGuideFilter('All')">All</button>
+        <button class="btn btn-soft" onclick="setGuideFilter('Healthy')">Healthy</button>
+        <button class="btn btn-soft" onclick="setGuideFilter('Diseased')">Diseased</button>
+      </div>
+
+      <div id="guide-cards" class="grid-2"></div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>🌱 Agri Nexa AI</strong> — Intelligent Plant Disease Detection &amp; Crop Health Platform</div>
+      <div>Decision-Support Advisory Only &bull; Corroborate treatments with certified local agronomists.</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

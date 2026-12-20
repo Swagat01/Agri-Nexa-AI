@@ -1,0 +1,68 @@
+{
+  "soil_moisture": {
+    "healthy_mean": 35.1,
+    "healthy_std": 3.02,
+    "global_min": 10.0,
+    "global_max": 39.99
+  },
+  "ambient_temperature": {
+    "healthy_mean": 23.68,
+    "healthy_std": 3.43,
+    "global_min": 18.0,
+    "global_max": 29.99
+  },
+  "soil_temperature": {
+    "healthy_mean": 19.84,
+    "healthy_std": 2.99,
+    "global_min": 15.02,
+    "global_max": 25.0
+  },
+  "humidity": {
+    "healthy_mean": 55.43,
+    "healthy_std": 8.68,
+    "global_min": 40.04,
+    "global_max": 69.96
+  },
+  "light_intensity": {
+    "healthy_mean": 605.47,
+    "healthy_std": 228.17,
+    "global_min": 200.62,
+    "global_max": 999.86
+  },
+  "soil_ph": {
+    "healthy_mean": 6.53,
+    "healthy_std": 0.61,
+    "global_min": 5.51,
+    "global_max": 7.5
+  },
+  "nitrogen_level": {
+    "healthy_mean": 34.88,
+    "healthy_std": 8.78,
+    "global_min": 10.0,
+    "global_max": 49.91
+  },
+  "phosphorus_level": {
+    "healthy_mean": 31.32,
+    "healthy_std": 11.4,
+    "global_min": 10.02,
+    "global_max": 49.98
+  },
+  "potassium_level": {
+    "healthy_mean": 31.45,
+    "healthy_std": 11.69,
+    "global_min": 10.0,
+    "global_max": 49.98
+  },
+  "chlorophyll_content": {
+    "healthy_mean": 34.93,
+    "healthy_std": 8.76,
+    "global_min": 20.03,
+    "global_max": 49.99
+  },
+  "electrochemical_signal": {
+    "healthy_mean": 0.97,
+    "healthy_std": 0.56,
+    "global_min": 0.01,
+    "global_max": 2.0
+  }
+}

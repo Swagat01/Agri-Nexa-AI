@@ -1,0 +1,251 @@
+/* ============================================================================
+   Agri Nexa AI — Apple-Inspired Precision Agriculture Design System
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --forest-green: #173D2B;
+    --sage-green: #7D9B79;
+    --fresh-green: #B5D8A5;
+    --soft-ivory: #F7F8F4;
+    --pure-white: #FFFFFF;
+    --deep-charcoal: #202722;
+    --muted-grey: #6E7B72;
+    --card-border: rgba(23, 61, 43, 0.08);
+    --card-shadow: 0 8px 30px rgba(23, 61, 43, 0.05);
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--soft-ivory);
+    color: var(--deep-charcoal);
+}
+
+.stApp {
+    background: linear-gradient(180deg, #F7F8F4 0%, #EFF3EB 100%);
+}
+
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header[data-testid="stHeader"] { background: transparent; height: 2rem; }
+
+.block-container {
+    max-width: 1200px;
+    padding-top: 1.5rem !important;
+    padding-bottom: 3rem !important;
+}
+
+/* Floating Glass Navbar */
+.nexa-navbar {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 999;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(23, 61, 43, 0.10);
+    border-radius: 18px;
+    padding: 0.85rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 6px 24px rgba(23, 61, 43, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.nexa-nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: var(--forest-green);
+    text-decoration: none;
+}
+
+.nexa-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-online {
+    background: rgba(46, 125, 50, 0.14);
+    color: #1B5E20;
+    border: 1px solid rgba(46, 125, 50, 0.28);
+}
+
+.status-offline {
+    background: rgba(198, 40, 40, 0.12);
+    color: #B71C1C;
+    border: 1px solid rgba(198, 40, 40, 0.28);
+}
+
+/* Hero Banner */
+.nexa-hero {
+    position: relative;
+    border-radius: 26px;
+    padding: 3.75rem 3rem;
+    margin-bottom: 2.25rem;
+    background:
+        linear-gradient(135deg, rgba(23, 61, 43, 0.95) 0%, rgba(41, 88, 63, 0.86) 60%, rgba(125, 155, 121, 0.78) 100%);
+    color: #FFFFFF;
+    box-shadow: 0 18px 44px rgba(23, 61, 43, 0.16);
+}
+
+.nexa-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    padding: 0.38rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.nexa-hero-title {
+    font-size: 3.15rem;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    color: #FFFFFF;
+}
+
+.nexa-hero-subtitle {
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 680px;
+}
+
+/* Section Headers */
+.nexa-section-tag {
+    color: var(--sage-green);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 0.4rem;
+}
+
+.nexa-section-title {
+    font-size: 2.15rem;
+    font-weight: 800;
+    color: var(--forest-green);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.nexa-section-desc {
+    font-size: 1.02rem;
+    color: var(--muted-grey);
+    line-height: 1.55;
+    max-width: 720px;
+}
+
+/* Feature Cards */
+.nexa-card {
+    background: var(--pure-white);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    margin-bottom: 1rem;
+}
+
+.nexa-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(23, 61, 43, 0.09);
+}
+
+.nexa-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(125, 155, 121, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    margin-bottom: 1.15rem;
+}
+
+.nexa-card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--forest-green);
+    margin-bottom: 0.55rem;
+}
+
+.nexa-card-desc {
+    font-size: 0.96rem;
+    color: var(--muted-grey);
+    line-height: 1.55;
+}
+
+/* Result Cards */
+.nexa-result-box {
+    background: #FFFFFF;
+    border: 1px solid rgba(23, 61, 43, 0.10);
+    border-radius: 22px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(23, 61, 43, 0.06);
+    margin: 1.25rem 0;
+}
+
+.nexa-metric-value {
+    font-size: 2.35rem;
+    font-weight: 800;
+    color: var(--forest-green);
+    letter-spacing: -0.02em;
+}
+
+/* Buttons */
+.stButton > button {
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    padding: 0.65rem 1.25rem !important;
+    background-color: var(--forest-green) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.stButton > button:hover {
+    background-color: #21533B !important;
+    transform: translateY(-1px);
+}
+
+/* Footer */
+.nexa-footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(23, 61, 43, 0.10);
+    color: var(--muted-grey);
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .nexa-hero { padding: 2.25rem 1.5rem; }
+    .nexa-hero-title { font-size: 2.15rem; }
+}

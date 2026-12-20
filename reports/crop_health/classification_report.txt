@@ -1,0 +1,12 @@
+Agri Nexa AI — Crop Health Classification Report (Random_Forest)
+=================================================================
+
+                 precision    recall  f1-score   support
+
+        Healthy     1.0000    1.0000    1.0000        60
+    High Stress     1.0000    1.0000    1.0000       100
+Moderate Stress     1.0000    1.0000    1.0000        80
+
+       accuracy                         1.0000       240
+      macro avg     1.0000    1.0000    1.0000       240
+   weighted avg     1.0000    1.0000    1.0000       240

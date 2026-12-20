@@ -1,0 +1,76 @@
+{
+  "champion_model": "Random_Forest",
+  "uses_scaled": false,
+  "classes": [
+    "Healthy",
+    "High Stress",
+    "Moderate Stress"
+  ],
+  "features": [
+    "soil_moisture",
+    "ambient_temperature",
+    "soil_temperature",
+    "humidity",
+    "light_intensity",
+    "soil_ph",
+    "nitrogen_level",
+    "phosphorus_level",
+    "potassium_level",
+    "chlorophyll_content",
+    "electrochemical_signal"
+  ],
+  "train_samples": 960,
+  "test_samples": 240,
+  "models": {
+    "Random_Forest": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "cv_f1_mean": 0.9981,
+      "cv_f1_std": 0.0038,
+      "uses_scaled": false
+    },
+    "Decision_Tree": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "cv_f1_mean": 0.9972,
+      "cv_f1_std": 0.0037,
+      "uses_scaled": false
+    },
+    "Logistic_Regression": {
+      "accuracy": 0.7333,
+      "precision_macro": 0.7291,
+      "recall_macro": 0.7306,
+      "f1_macro": 0.7298,
+      "cv_f1_mean": 0.7681,
+      "cv_f1_std": 0.0322,
+      "uses_scaled": true
+    },
+    "KNN": {
+      "accuracy": 0.675,
+      "precision_macro": 0.6805,
+      "recall_macro": 0.6656,
+      "f1_macro": 0.6697,
+      "cv_f1_mean": 0.6534,
+      "cv_f1_std": 0.0378,
+      "uses_scaled": true
+    }
+  },
+  "feature_importances": {
+    "soil_moisture": 0.6733,
+    "nitrogen_level": 0.1803,
+    "humidity": 0.018,
+    "soil_ph": 0.018,
+    "soil_temperature": 0.0177,
+    "potassium_level": 0.0167,
+    "chlorophyll_content": 0.0163,
+    "phosphorus_level": 0.0163,
+    "electrochemical_signal": 0.0146,
+    "light_intensity": 0.0144,
+    "ambient_temperature": 0.0143
+  },
+  "selection_rationale": "Random Forest selected for top macro-F1 (1.0000) and ensemble stability; tree models outperform linear/distance baselines (Logistic Regression / KNN) because crop stress thresholds depend on non-linear combinations of soil moisture and nitrogen availability."
+}

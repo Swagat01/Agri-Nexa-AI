@@ -1,0 +1,38 @@
+# ==============================================================================
+# Agri Nexa AI - Project Dependencies
+# ==============================================================================
+# Python Version: 3.11 (Recommended)
+# Platform: Intelligent Plant Disease Detection & Crop Health Platform
+# ==============================================================================
+
+# Core Numerical Computing & Data Manipulation
+numpy>=1.26.0
+pandas>=2.0.0
+
+# Classical Machine Learning (Crop Health Assessment)
+scikit-learn>=1.4.0
+joblib>=1.3.0
+
+# Deep Learning & Computer Vision (Plant Disease Detection + Grad-CAM)
+tensorflow>=2.16.0
+opencv-python-headless>=4.9.0
+pillow>=10.0.0
+
+# Visualization & PPT-Ready Charting
+matplotlib>=3.8.0
+seaborn>=0.13.0
+plotly>=5.18.0
+
+# Backend REST API Gateway
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+pydantic>=2.5.0
+
+# Frontend Web Portal
+streamlit>=1.35.0
+
+# Testing & Verification Utilities
+pytest>=8.0.0
+requests>=2.31.0
+httpx>=0.27.0

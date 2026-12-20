@@ -1,0 +1,41 @@
+{
+  "Healthy": {
+    "soil_moisture": 35.28,
+    "ambient_temperature": 19.17,
+    "soil_temperature": 24.11,
+    "humidity": 41.67,
+    "light_intensity": 957.1,
+    "soil_ph": 7.14,
+    "nitrogen_level": 25.1,
+    "phosphorus_level": 36.21,
+    "potassium_level": 10.84,
+    "chlorophyll_content": 24.27,
+    "electrochemical_signal": 0.05
+  },
+  "Moderate Stress": {
+    "soil_moisture": 20.71,
+    "ambient_temperature": 20.71,
+    "soil_temperature": 22.7,
+    "humidity": 68.87,
+    "light_intensity": 864.56,
+    "soil_ph": 5.99,
+    "nitrogen_level": 31.47,
+    "phosphorus_level": 29.59,
+    "potassium_level": 16.33,
+    "chlorophyll_content": 21.09,
+    "electrochemical_signal": 0.47
+  },
+  "High Stress": {
+    "soil_moisture": 17.75,
+    "ambient_temperature": 28.42,
+    "soil_temperature": 24.62,
+    "humidity": 66.93,
+    "light_intensity": 338.36,
+    "soil_ph": 7.15,
+    "nitrogen_level": 34.47,
+    "phosphorus_level": 48.01,
+    "potassium_level": 13.31,
+    "chlorophyll_content": 34.05,
+    "electrochemical_signal": 0.15
+  }
+}

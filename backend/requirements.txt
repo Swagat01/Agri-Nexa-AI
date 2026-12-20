@@ -1,0 +1,17 @@
+# ==============================================================================
+# Agri Nexa AI — Render Cloud Backend Dependencies (CPU-Optimized)
+# ==============================================================================
+# Uses tensorflow-cpu (matches TF 2.22.0) to avoid Nvidia CUDA bloat on Render.
+# ==============================================================================
+
+numpy>=1.26.0
+pandas>=2.0.0
+scikit-learn>=1.4.0
+joblib>=1.3.0
+tensorflow-cpu==2.22.0
+opencv-python-headless>=4.9.0
+pillow>=10.0.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+pydantic>=2.5.0
