@@ -3,17 +3,20 @@ Agri Nexa AI — Grad-CAM Visual Explainability Engine
 ====================================================
 Generates Gradient-weighted Class Activation Mapping (Grad-CAM) heatmaps
 identifying exact foliar lesion regions driving MobileNetV2 classifications.
+Supports both ultra-lightweight ONNX analytical Grad-CAM (zero TensorFlow RAM
+overhead for cloud deployment) and TensorFlow GradientTape Grad-CAM.
 """
 
-from typing import Optional
+from typing import Dict, Optional
 
 import cv2
 import numpy as np
-import tensorflow as tf
 
 
-def find_last_conv_layer(model: tf.keras.Model) -> str:
-    """Locate the final 4D convolutional layer in the Keras Functional graph."""
+def find_last_conv_layer(model) -> str:
+    """Locate the final 4D convolutional layer in a Keras Functional graph."""
+    import tensorflow as tf
+
     for layer in reversed(model.layers):
         if isinstance(layer, tf.keras.layers.Conv2D):
             return layer.name
@@ -24,13 +27,44 @@ def find_last_conv_layer(model: tf.keras.Model) -> str:
     raise ValueError("No Conv2D layer present in model architecture.")
 
 
+def compute_onnx_gradcam(
+    conv1_out: np.ndarray,
+    out_relu_out: np.ndarray,
+    dense_out: np.ndarray,
+    probs: np.ndarray,
+    weights: Dict[str, np.ndarray],
+    pred_index: int,
+) -> np.ndarray:
+    """
+    Compute exact analytical Grad-CAM heatmap for MobileNetV2 ONNX outputs
+    using chain-rule derivatives backpropagated from class probability to Conv_1.
+    """
+    p = probs[0]
+    d_logits = -p[pred_index] * p
+    d_logits[pred_index] += p[pred_index]
+
+    d_dense = d_logits @ weights["W2"].T
+    d_pre_relu = d_dense * (dense_out[0] > 0.0).astype(np.float32)
+    d_bn_head = d_pre_relu @ weights["W1"].T
+    d_gap = d_bn_head * weights["bnh_scale"]
+    d_out_relu = np.broadcast_to(d_gap / 49.0, out_relu_out[0].shape)
+    d_conv1_bn = d_out_relu * ((out_relu_out[0] > 0.0) & (out_relu_out[0] < 6.0)).astype(np.float32)
+    d_conv1 = d_conv1_bn * weights["bn1_scale"]
+
+    pooled_grads = np.mean(d_conv1, axis=(0, 1))
+    heatmap = np.maximum(conv1_out[0] @ pooled_grads, 0.0)
+    return heatmap / (np.max(heatmap) + 1e-8)
+
+
 def make_gradcam_heatmap(
     img_batch: np.ndarray,
-    model: tf.keras.Model,
+    model,
     last_conv_layer_name: Optional[str] = None,
     pred_index: Optional[int] = None,
 ) -> np.ndarray:
-    """Compute a normalized [0, 1] Grad-CAM attention map for a (1, H, W, 3) tensor."""
+    """Compute a normalized [0, 1] Grad-CAM attention map via TensorFlow GradientTape."""
+    import tensorflow as tf
+
     if last_conv_layer_name is None:
         last_conv_layer_name = find_last_conv_layer(model)
 

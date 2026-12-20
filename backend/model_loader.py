@@ -64,12 +64,13 @@ class ModelRegistry:
             if summary_p.exists():
                 with open(summary_p) as f:
                     self.plant_disease_summary = json.load(f)
+            runtime_path = self.plant_disease_predictor.active_artifact_path
             self.status["plant_disease"] = ModelStatusDetail(
                 is_loaded=True,
                 model_name="MobileNetV2 Transfer Learning + Grad-CAM",
-                artifact_path=str(disease_path.relative_to(settings.BASE_DIR)),
+                artifact_path=str(runtime_path.relative_to(settings.BASE_DIR)),
             )
-            logger.info("Loaded Plant Disease MobileNetV2 model")
+            logger.info("Loaded Plant Disease MobileNetV2 model (%s)", runtime_path.name)
         except Exception as exc:
             logger.error("Failed loading Plant Disease model: %s", exc)
             self.plant_disease_predictor = None

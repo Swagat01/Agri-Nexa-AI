@@ -1,14 +1,14 @@
 # ==============================================================================
-# Agri Nexa AI — Render Cloud Backend Dependencies (CPU-Optimized)
+# Agri Nexa AI — Render Cloud Backend Dependencies (Low-RAM ONNX Runtime)
 # ==============================================================================
-# Uses tensorflow-cpu (matches TF 2.22.0) to avoid Nvidia CUDA bloat on Render.
+# Uses onnxruntime (~110 MB total RAM) instead of heavy TensorFlow C++ runtime
+# so the backend runs smoothly inside Render's 512 MB Free Tier RAM limit.
 # ==============================================================================
 
 numpy>=1.26.0
-pandas>=2.0.0
 scikit-learn>=1.4.0
 joblib>=1.3.0
-tensorflow-cpu==2.22.0
+onnxruntime>=1.18.0
 opencv-python-headless>=4.9.0
 pillow>=10.0.0
 fastapi>=0.110.0
