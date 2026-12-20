@@ -227,6 +227,14 @@ def test_frontend_theme_charts_and_offline_client():
     for rel in ["render.yaml", ".python-version", "backend/requirements.txt", "web/vercel.json", "web/config.js", "web/app.js", "web/styles.css"]:
         assert (PROJECT_ROOT / rel).exists(), f"Missing deploy artifact: {rel}"
 
+    web_html = (PROJECT_ROOT / "web" / "index.html").read_text()
+    web_css = (PROJECT_ROOT / "web" / "styles.css").read_text()
+    assert 'id="dashboard-menu-btn"' in web_html
+    assert 'id="dashboard-drawer"' in web_html
+    assert "hamburger-lines" in web_html
+    assert "position: sticky" not in web_css
+    assert "@media (max-width: 640px)" in web_css
+
     fig_bar = plot_probability_bars(
         [{"disease": "Healthy", "probability_percentage": 96.5}],
         "disease", "probability_percentage", "Confidence"

@@ -32,6 +32,29 @@ const FALLBACK_HEALTH_PRESETS = {
   }
 };
 
+const TAB_LABELS = {
+  home: "Overview",
+  disease: "Leaf Disease AI",
+  health: "Crop Health AI",
+  guide: "Crop Care Guide"
+};
+
+function toggleDashboardMenu(forceOpen) {
+  const drawer = document.getElementById("dashboard-drawer");
+  const btn = document.getElementById("dashboard-menu-btn");
+  if (!drawer || !btn) return;
+  const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : drawer.hasAttribute("hidden");
+  if (shouldOpen) {
+    drawer.removeAttribute("hidden");
+    btn.classList.add("is-open");
+    btn.setAttribute("aria-expanded", "true");
+  } else {
+    drawer.setAttribute("hidden", "");
+    btn.classList.remove("is-open");
+    btn.setAttribute("aria-expanded", "false");
+  }
+}
+
 // Navigation
 function navigateTo(tabId) {
   document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
@@ -40,9 +63,15 @@ function navigateTo(tabId) {
   });
   const target = document.getElementById(`view-${tabId}`);
   if (target) target.classList.add("active");
+  const chip = document.getElementById("current-page-chip");
+  if (chip && TAB_LABELS[tabId]) chip.textContent = TAB_LABELS[tabId];
+  toggleDashboardMenu(false);
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (tabId === "guide" && careGuideData.length === 0) {
     loadCareGuide();
+  }
+  if (tabId === "health" && window.Plotly) {
+    resizeHealthCharts();
   }
 }
 
@@ -57,14 +86,14 @@ async function checkServiceAvailability() {
     clearTimeout(timer);
     if (resp.ok) {
       pill.classList.remove("waking");
-      txt.textContent = "AI Ready";
+      txt.textContent = "Ready";
       return true;
     }
   } catch (e) {
     // Cloud instance may be waking up silently
   }
   pill.classList.add("waking");
-  txt.textContent = "Waking Up...";
+  txt.textContent = "Waking...";
   return false;
 }
 
@@ -88,7 +117,7 @@ async function callAI(endpoint, options, loaderTextEl) {
       throw new Error(payload.detail || payload.error || "Unable to complete analysis. Please verify your inputs.");
     }
     document.getElementById("status-pill").classList.remove("waking");
-    document.getElementById("status-text").textContent = "AI Ready";
+    document.getElementById("status-text").textContent = "Ready";
     return payload;
   } catch (err) {
     clearTimeout(slowTimer);
@@ -221,7 +250,7 @@ function renderDiseaseResults(data) {
     const pct = Math.max(0, Math.min(100, item.probability_percentage));
     const barCol = idx === 0 ? "var(--forest)" : "var(--sage)";
     row.innerHTML = `
-      <div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:600; margin-bottom:0.25rem;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem; flex-wrap:wrap; font-size:0.88rem; font-weight:600; margin-bottom:0.25rem;">
         <span>${item.crop} — ${item.disease}</span>
         <span>${pct.toFixed(1)}%</span>
       </div>
@@ -352,13 +381,14 @@ function renderHealthResults(data) {
   document.getElementById("health-disclaimer").textContent = data.advisory_disclaimer || "";
 
   if (window.Plotly) {
+    const isNarrow = window.innerWidth <= 640;
     const gColor = st === "Healthy" ? "#2E7D32" : (st.includes("Moderate") ? "#E65100" : "#C62828");
     Plotly.newPlot("vitality-gauge-plot", [{
       type: "indicator",
       mode: "gauge+number",
       value: data.vitality_score,
-      number: { suffix: "%", font: { size: 32, color: "#173D2B" } },
-      title: { text: `Crop Vitality Index (${st})`, font: { size: 15, color: "#202722" } },
+      number: { suffix: "%", font: { size: isNarrow ? 26 : 32, color: "#173D2B" } },
+      title: { text: `Crop Vitality Index (${st})`, font: { size: isNarrow ? 13 : 15, color: "#202722" } },
       gauge: {
         axis: { range: [0, 100] },
         bar: { color: gColor },
@@ -369,7 +399,10 @@ function renderHealthResults(data) {
           { range: [75, 100], color: "rgba(46,125,50,0.16)" }
         ]
       }
-    }], { margin: { l: 20, r: 20, t: 50, b: 10 }, paper_bgcolor: "rgba(0,0,0,0)" }, { responsive: true });
+    }], {
+      margin: { l: isNarrow ? 16 : 20, r: isNarrow ? 16 : 20, t: isNarrow ? 44 : 50, b: 10 },
+      paper_bgcolor: "rgba(0,0,0,0)"
+    }, { responsive: true, displayModeBar: false });
 
     const radar = data.radar_comparison || {};
     const labels = Object.keys(radar);
@@ -384,7 +417,7 @@ function renderHealthResults(data) {
         fill: "toself",
         fillcolor: "rgba(125,155,121,0.16)",
         line: { color: "#7D9B79", dash: "dash" },
-        name: "Healthy Target (100%)"
+        name: "Healthy Target"
       },
       {
         type: "scatterpolar",
@@ -393,16 +426,29 @@ function renderHealthResults(data) {
         fill: "toself",
         fillcolor: "rgba(23,61,43,0.24)",
         line: { color: "#173D2B", width: 2.5 },
-        name: "Field Reading (%)"
+        name: "Field Reading"
       }
     ], {
-      title: { text: "Field Balance vs. Healthy Target", font: { size: 15, color: "#173D2B" } },
-      polar: { radialaxis: { visible: true, range: [0, 160], ticksuffix: "%" } },
-      legend: { orientation: "h", y: -0.2 },
-      margin: { l: 45, r: 45, t: 50, b: 45 },
+      title: { text: "Field Balance vs. Healthy Target", font: { size: isNarrow ? 13 : 15, color: "#173D2B" } },
+      polar: {
+        radialaxis: { visible: true, range: [0, 160], ticksuffix: "%", tickfont: { size: isNarrow ? 9 : 11 } },
+        angularaxis: { tickfont: { size: isNarrow ? 10 : 11 } }
+      },
+      legend: { orientation: "h", y: isNarrow ? -0.26 : -0.2, font: { size: isNarrow ? 10 : 11 } },
+      margin: { l: isNarrow ? 34 : 45, r: isNarrow ? 34 : 45, t: isNarrow ? 42 : 50, b: isNarrow ? 50 : 45 },
       paper_bgcolor: "rgba(0,0,0,0)"
-    }, { responsive: true });
+    }, { responsive: true, displayModeBar: false });
   }
+}
+
+function resizeHealthCharts() {
+  if (!window.Plotly) return;
+  ["vitality-gauge-plot", "health-radar-plot"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.data) {
+      Plotly.Plots.resize(el);
+    }
+  });
 }
 
 // ======================= CROP CARE GUIDE =======================
@@ -419,6 +465,9 @@ async function loadCareGuide() {
 
 function setGuideFilter(mode) {
   guideFilterMode = mode;
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === mode);
+  });
   renderCareGuide();
 }
 
@@ -470,4 +519,10 @@ document.addEventListener("DOMContentLoaded", () => {
   loadHealthPresets();
   renderScanHistory();
   checkServiceAvailability();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") toggleDashboardMenu(false);
+  });
+  window.addEventListener("resize", () => {
+    resizeHealthCharts();
+  });
 });

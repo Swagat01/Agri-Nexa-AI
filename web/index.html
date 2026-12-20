@@ -10,29 +10,80 @@
 </head>
 <body>
   <div class="container">
-    <!-- Floating Glass Navigation -->
-    <div class="navbar-wrap">
-      <nav class="navbar">
-        <button class="brand" onclick="navigateTo('home')">
-          <span>🌱</span>
-          <span>Agri Nexa <span class="ai-accent">AI</span></span>
-        </button>
+    <!-- Compact Non-Overlapping Top Bar + Inline 3-Line Dashboard Drawer -->
+    <header class="topbar-shell">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button
+            id="dashboard-menu-btn"
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="dashboard-drawer"
+            aria-label="Open Dashboard navigation"
+            onclick="toggleDashboardMenu()"
+          >
+            <span class="hamburger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span class="menu-label">Dashboard</span>
+          </button>
 
-        <div class="nav-links">
-          <button class="nav-btn active" data-tab="home" onclick="navigateTo('home')">Overview</button>
-          <button class="nav-btn" data-tab="disease" onclick="navigateTo('disease')">🍃 Leaf Disease AI</button>
-          <button class="nav-btn" data-tab="health" onclick="navigateTo('health')">🌿 Crop Health AI</button>
-          <button class="nav-btn" data-tab="guide" onclick="navigateTo('guide')">📚 Crop Care Guide</button>
+          <button class="brand" type="button" onclick="navigateTo('home')">
+            <span>🌱</span>
+            <span>Agri Nexa <span class="ai-accent">AI</span></span>
+          </button>
         </div>
 
         <div class="nav-right">
-          <div id="status-pill" class="status-pill">
+          <span id="current-page-chip" class="page-chip">Overview</span>
+          <div id="status-pill" class="status-pill" title="Service status">
             <span class="status-dot"></span>
-            <span id="status-text">AI Ready</span>
+            <span id="status-text">Ready</span>
           </div>
         </div>
+      </div>
+
+      <!-- Inline Collapsible Dashboard Navigation (Expands cleanly in flow, never over the page) -->
+      <nav id="dashboard-drawer" class="dashboard-drawer" aria-label="Dashboard navigation" hidden>
+        <div class="drawer-head">
+          <span class="drawer-title">Workspace Dashboard</span>
+          <button type="button" class="drawer-close" onclick="toggleDashboardMenu(false)" aria-label="Close Dashboard menu">&times;</button>
+        </div>
+        <div class="drawer-grid">
+          <button class="nav-btn active" type="button" data-tab="home" onclick="navigateTo('home')">
+            <span class="nav-btn-icon">🏠</span>
+            <span class="nav-btn-copy">
+              <strong>Overview</strong>
+              <small>Platform home &amp; workflow</small>
+            </span>
+          </button>
+          <button class="nav-btn" type="button" data-tab="disease" onclick="navigateTo('disease')">
+            <span class="nav-btn-icon">🍃</span>
+            <span class="nav-btn-copy">
+              <strong>Leaf Disease AI</strong>
+              <small>Scan foliage &amp; focus heatmap</small>
+            </span>
+          </button>
+          <button class="nav-btn" type="button" data-tab="health" onclick="navigateTo('health')">
+            <span class="nav-btn-icon">🌿</span>
+            <span class="nav-btn-copy">
+              <strong>Crop Health AI</strong>
+              <small>Moisture, NPK &amp; vitality score</small>
+            </span>
+          </button>
+          <button class="nav-btn" type="button" data-tab="guide" onclick="navigateTo('guide')">
+            <span class="nav-btn-icon">📚</span>
+            <span class="nav-btn-copy">
+              <strong>Crop Care Guide</strong>
+              <small>16 foliar conditions &amp; care</small>
+            </span>
+          </button>
+        </div>
       </nav>
-    </div>
+    </header>
 
     <!-- ======================= VIEW 1: OVERVIEW ======================= -->
     <section id="view-home" class="view active">
@@ -131,18 +182,18 @@
           <input type="file" id="leaf-file-input" accept="image/jpeg,image/png,image/webp" hidden />
         </div>
 
-        <div id="preview-bar" style="display: none; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 0.75rem;">
-          <div style="display: flex; align-items: center; gap: 0.9rem;">
+        <div id="preview-bar" class="preview-bar" style="display: none;">
+          <div class="preview-meta">
             <img id="thumb-preview" src="" alt="Selected leaf" style="width: 72px; height: 72px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border);" />
-            <div>
-              <div id="selected-filename" style="font-weight: 700; color: var(--forest);">leaf.jpg</div>
-              <label style="font-size: 0.85rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.2rem; cursor: pointer;">
+            <div style="min-width: 0;">
+              <div id="selected-filename" style="font-weight: 700; color: var(--forest); word-break: break-word;">leaf.jpg</div>
+              <label style="font-size: 0.85rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.25rem; cursor: pointer;">
                 <input type="checkbox" id="gradcam-toggle" checked />
                 Show Visual Lesion Focus Heatmap
               </label>
             </div>
           </div>
-          <button id="analyze-leaf-btn" class="btn btn-primary" onclick="analyzeLeaf()">🔬 Analyze Leaf Health</button>
+          <button id="analyze-leaf-btn" class="btn btn-primary preview-action-btn" onclick="analyzeLeaf()">🔬 Analyze Leaf Health</button>
         </div>
 
         <div id="disease-loader" class="scan-loader">
@@ -235,21 +286,21 @@
         <form id="health-form" onsubmit="submitCropHealth(event)">
           <h4 style="color: var(--forest); margin-bottom: 0.65rem;">🌱 Soil Moisture, pH &amp; Nutrients</h4>
           <div class="field-grid">
-            <div class="field-item"><label>Soil Moisture (%)</label><input type="number" step="0.1" min="0" max="100" id="f-soil_moisture" required /></div>
-            <div class="field-item"><label>Nitrogen N (mg/kg)</label><input type="number" step="0.5" min="0" max="300" id="f-nitrogen_level" required /></div>
-            <div class="field-item"><label>Phosphorus P (mg/kg)</label><input type="number" step="0.5" min="0" max="300" id="f-phosphorus_level" required /></div>
-            <div class="field-item"><label>Potassium K (mg/kg)</label><input type="number" step="0.5" min="0" max="300" id="f-potassium_level" required /></div>
-            <div class="field-item"><label>Soil pH (0–14)</label><input type="number" step="0.1" min="0" max="14" id="f-soil_ph" required /></div>
+            <div class="field-item"><label>Soil Moisture (%)</label><input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="f-soil_moisture" required /></div>
+            <div class="field-item"><label>Nitrogen N (mg/kg)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="300" id="f-nitrogen_level" required /></div>
+            <div class="field-item"><label>Phosphorus P (mg/kg)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="300" id="f-phosphorus_level" required /></div>
+            <div class="field-item"><label>Potassium K (mg/kg)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="300" id="f-potassium_level" required /></div>
+            <div class="field-item"><label>Soil pH (0–14)</label><input type="number" inputmode="decimal" step="0.1" min="0" max="14" id="f-soil_ph" required /></div>
           </div>
 
           <h4 style="color: var(--forest); margin-bottom: 0.65rem;">☀️ Environment &amp; Leaf Vitality Indicators</h4>
           <div class="field-grid">
-            <div class="field-item"><label>Ambient Temp (°C)</label><input type="number" step="0.5" min="-10" max="60" id="f-ambient_temperature" required /></div>
-            <div class="field-item"><label>Soil Temp (°C)</label><input type="number" step="0.5" min="-10" max="55" id="f-soil_temperature" required /></div>
-            <div class="field-item"><label>Air Humidity (%)</label><input type="number" step="0.5" min="0" max="100" id="f-humidity" required /></div>
-            <div class="field-item"><label>Light Intensity (Lux)</label><input type="number" step="10" min="0" max="2000" id="f-light_intensity" required /></div>
-            <div class="field-item"><label>Chlorophyll (mg/m²)</label><input type="number" step="0.5" min="0" max="100" id="f-chlorophyll_content" required /></div>
-            <div class="field-item"><label>Foliar Stress Signal (mV)</label><input type="number" step="0.05" min="0" max="10" id="f-electrochemical_signal" required /></div>
+            <div class="field-item"><label>Ambient Temp (°C)</label><input type="number" inputmode="decimal" step="0.5" min="-10" max="60" id="f-ambient_temperature" required /></div>
+            <div class="field-item"><label>Soil Temp (°C)</label><input type="number" inputmode="decimal" step="0.5" min="-10" max="55" id="f-soil_temperature" required /></div>
+            <div class="field-item"><label>Air Humidity (%)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="100" id="f-humidity" required /></div>
+            <div class="field-item"><label>Light Intensity (Lux)</label><input type="number" inputmode="decimal" step="10" min="0" max="2000" id="f-light_intensity" required /></div>
+            <div class="field-item"><label>Chlorophyll (mg/m²)</label><input type="number" inputmode="decimal" step="0.5" min="0" max="100" id="f-chlorophyll_content" required /></div>
+            <div class="field-item"><label>Foliar Stress Signal (mV)</label><input type="number" inputmode="decimal" step="0.05" min="0" max="10" id="f-electrochemical_signal" required /></div>
           </div>
 
           <button type="submit" class="btn btn-primary" style="width: 100%;">🌿 Assess Crop Health Now</button>
@@ -276,8 +327,8 @@
         </div>
 
         <div class="grid-2" style="margin-bottom: 1.35rem;">
-          <div class="card"><div id="vitality-gauge-plot" style="height: 290px;"></div></div>
-          <div class="card"><div id="health-radar-plot" style="height: 290px;"></div></div>
+          <div class="card chart-card"><div id="vitality-gauge-plot" class="chart-box"></div></div>
+          <div class="card chart-card"><div id="health-radar-plot" class="chart-box"></div></div>
         </div>
 
         <div class="grid-2">
@@ -306,9 +357,11 @@
 
       <div class="filter-bar">
         <input id="guide-search" class="search-input" type="text" placeholder="Search crop or condition (e.g. Apple, Blight, Rust, Healthy)..." oninput="renderCareGuide()" />
-        <button class="btn btn-soft" onclick="setGuideFilter('All')">All</button>
-        <button class="btn btn-soft" onclick="setGuideFilter('Healthy')">Healthy</button>
-        <button class="btn btn-soft" onclick="setGuideFilter('Diseased')">Diseased</button>
+        <div class="filter-btns">
+          <button class="btn btn-soft filter-btn active" data-filter="All" onclick="setGuideFilter('All')">All</button>
+          <button class="btn btn-soft filter-btn" data-filter="Healthy" onclick="setGuideFilter('Healthy')">Healthy</button>
+          <button class="btn btn-soft filter-btn" data-filter="Diseased" onclick="setGuideFilter('Diseased')">Diseased</button>
+        </div>
       </div>
 
       <div id="guide-cards" class="grid-2"></div>
